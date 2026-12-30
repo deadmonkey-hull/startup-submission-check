@@ -15,10 +15,14 @@ LEGAL_FORMS = r"\b(ag|sa|gmbh|sarl|sàrl|ltd)\b"
 
 
 def domain(website):
-    """https://www.Foo.example/en -> foo.example"""
+    """https://www.Foo.example/en -> foo.example, or "" if there is no real domain"""
     if "://" not in website:
         website = "https://" + website
-    return (urlparse(website).hostname or "").removeprefix("www.")
+    try:
+        host = (urlparse(website).hostname or "").removeprefix("www.")
+    except ValueError:  # e.g. an unclosed "["
+        return ""
+    return host if re.fullmatch(r"[\w-]+(\.[\w-]+)+", host) else ""
 
 
 def name_key(name):
@@ -29,11 +33,12 @@ def name_key(name):
 def clean(raw):
     """Keep only the known fields, in one format.
 
-    Everything else is dropped, including badge_interest, so a reviewer
-    never sees whether the startup may buy a badge.
+    Everything else is dropped. Badge and payment data should not be sent
+    here at all, but if it is, the reviewer still never sees it.
     """
     data = {field: str(raw.get(field) or "").strip() for field in REQUIRED}
-    data["website"] = domain(data["website"])
+    # An invalid website stays as typed, so the reviewer can see what was entered.
+    data["website"] = domain(data["website"]) or data["website"]
     data["contact_email"] = data["contact_email"].lower()
     data["canton"] = data["canton"].upper()
     data["development_stage"] = data["development_stage"].lower()
@@ -42,6 +47,8 @@ def clean(raw):
 
 def find_problems(data):
     problems = [{"field": f, "problem": "missing"} for f in REQUIRED if not data[f]]
+    if data["website"] and not domain(data["website"]):
+        problems.append({"field": "website", "problem": "not a valid website"})
     if data["contact_email"] and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", data["contact_email"]):
         problems.append({"field": "contact_email", "problem": "not a valid address"})
     if data["development_stage"] and data["development_stage"] not in STAGES:
@@ -57,7 +64,7 @@ def check(submissions):
         data = clean(raw)
         problems = find_problems(data)
 
-        keys = [("domain", data["website"]), ("name", name_key(data["startup_name"]))]
+        keys = [("domain", domain(data["website"])), ("name", name_key(data["startup_name"]))]
         matches = [(kind, first_seen[kind, value]) for kind, value in keys if value and (kind, value) in first_seen]
 
         if matches:

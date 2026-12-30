@@ -25,12 +25,16 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(self.duplicate["matched_on"], ["domain", "name"])
 
     def test_reviewer_never_sees_badge_interest(self):
-        self.assertNotIn("badge_interest", json.dumps(check(SUBMISSIONS)))
+        sent_by_mistake = {**SUBMISSIONS[0], "badge_interest": True}
+        self.assertNotIn("badge_interest", json.dumps(check([sent_by_mistake])))
 
-    def test_empty_websites_are_not_duplicates(self):
-        a = {**SUBMISSIONS[0], "website": ""}
-        b = {**SUBMISSIONS[1], "website": ""}
-        self.assertEqual([r["duplicate_of"] for r in check([a, b])], [None, None])
+    def test_missing_or_invalid_websites_are_not_duplicates(self):
+        for website in ("", "n/a", "http://[broken"):
+            with self.subTest(website=website):
+                results = check([{**s, "website": website} for s in SUBMISSIONS[:2]])
+                self.assertEqual([r["duplicate_of"] for r in results], [None, None])
+                self.assertEqual([r["status"] for r in results], ["needs_information"] * 2)
+                self.assertIn("website", [p["field"] for p in results[0]["problems"]])
 
 
 if __name__ == "__main__":

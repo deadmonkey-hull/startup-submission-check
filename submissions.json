@@ -7,8 +7,7 @@
     "contact_email": "Lena@glaciersense.example",
     "canton": "vs",
     "development_stage": "Early Revenue",
-    "description": "Sensors and software that warn mountain railways about ground movement.",
-    "badge_interest": true
+    "description": "Sensors and software that warn mountain railways about ground movement."
   },
   {
     "id": "sub-002",
@@ -18,8 +17,7 @@
     "contact_email": "hello@brotkruste.example",
     "canton": "BE",
     "development_stage": "",
-    "description": "Demand forecasts for small bakeries, so less bread is thrown away.",
-    "badge_interest": false
+    "description": "Demand forecasts for small bakeries, so less bread is thrown away."
   },
   {
     "id": "sub-003",
@@ -29,7 +27,6 @@
     "contact_email": "office@glaciersense.example",
     "canton": "VS",
     "development_stage": "early revenue",
-    "description": "Early warning system for ground movement near railways.",
-    "badge_interest": true
+    "description": "Early warning system for ground movement near railways."
   }
 ]
