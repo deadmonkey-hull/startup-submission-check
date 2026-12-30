@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sub-001",
+    "received_at": "2026-12-28T09:15:00+01:00",
+    "startup_name": "GlacierSense AG",
+    "website": "https://www.glaciersense.example/en",
+    "contact_email": "Lena@glaciersense.example",
+    "canton": "vs",
+    "development_stage": "Early Revenue",
+    "description": "Sensors and software that warn mountain railways about ground movement.",
+    "badge_interest": true
+  },
+  {
+    "id": "sub-002",
+    "received_at": "2026-12-28T11:40:00+01:00",
+    "startup_name": "Brotkruste Labs",
+    "website": "brotkruste.example",
+    "contact_email": "hello@brotkruste.example",
+    "canton": "BE",
+    "development_stage": "",
+    "description": "Demand forecasts for small bakeries, so less bread is thrown away.",
+    "badge_interest": false
+  },
+  {
+    "id": "sub-003",
+    "received_at": "2026-12-29T16:05:00+01:00",
+    "startup_name": "Glacier Sense",
+    "website": "http://glaciersense.example/",
+    "contact_email": "office@glaciersense.example",
+    "canton": "VS",
+    "development_stage": "early revenue",
+    "description": "Early warning system for ground movement near railways.",
+    "badge_interest": true
+  }
+]
